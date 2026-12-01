@@ -1,0 +1,160 @@
+/* The site's only stylesheet. Everything else uses Tailwind classes. */
+@import 'tailwindcss' source('.');
+
+/* Design tokens. Each one becomes a Tailwind class, such as bg-silver-100,
+   font-display, text-lg or gap-section. */
+@theme {
+  /* White, silver and black */
+  --color-white: #ffffff;
+  --color-mist: #f7f7f8;
+  --color-silver-100: #eeeff1;
+  --color-silver-200: #dfe0e4;
+  --color-silver-300: #c6c8ce;
+  --color-silver-500: #868992; /* Input borders and decoration, not body text */
+  --color-grey: #5b5e66;
+  --color-black: #0d0e10;
+
+  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Replaces Tailwind's text sizes, which also change the line height. */
+  --text-*: initial;
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-note: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.75rem;
+  --text-hero: clamp(2.125rem, 6.6vw, 3.625rem);
+  --text-hero-beside: clamp(2rem, 7.2vw - 1.4rem, 3.625rem);
+
+  /* Space that grows with the screen */
+  --spacing-column: clamp(1.5rem, 3vw, 2.5rem);
+  --spacing-section: clamp(4rem, 8vw, 6.25rem);
+
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-status-pulse: status-pulse 2.4s ease-out infinite;
+  --animate-dialog-in: dialog-in 0.35s var(--ease-smooth);
+
+  @keyframes status-pulse {
+    from {
+      box-shadow: 0 0 0 0 rgb(13 14 16 / 35%);
+    }
+
+    70%,
+    to {
+      box-shadow: 0 0 0 0.4375rem rgb(13 14 16 / 0%);
+    }
+  }
+
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 6rem;
+    scrollbar-gutter: stable;
+    color-scheme: light;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  body {
+    background: var(--color-white);
+    color: var(--color-black);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-black);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-black);
+    color: var(--color-white);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Background patterns for the project previews */
+
+@utility pattern-dots {
+  background: radial-gradient(var(--color-silver-500) 1px, transparent 1.5px) 0 0 / 14px 14px;
+  mask-image: linear-gradient(215deg, #000 20%, rgb(0 0 0 / 25%) 85%);
+}
+
+@utility pattern-rings {
+  background: repeating-radial-gradient(
+    circle,
+    transparent 0 20px,
+    rgb(223 224 228 / 42%) 21px,
+    transparent 22px
+  );
+}
+
+@utility pattern-lines {
+  background:
+    linear-gradient(
+        90deg,
+        transparent 10px,
+        rgb(13 14 16 / 30%) 10px 11px,
+        transparent 11px 14px,
+        rgb(13 14 16 / 30%) 14px 15px,
+        transparent 15px
+      ),
+    repeating-linear-gradient(transparent 0 13px, rgb(13 14 16 / 16%) 13px 14px);
+}
+
+/* Shows only an element's 1px edge. Used by SpotlightCard. */
+@utility mask-edge {
+  padding: 1px;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
